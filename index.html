@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BGP Tenis 2026 - HUT RI ke-81</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fdf6ed 0%, #fef9f0 30%, #fff5e6 60%, #fce9d8 100%);
+            display: flex;
+            justify-content: center;
+            padding: 25px 20px 40px;
+        }
+
+        .dashboard {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* ===== HEADER ===== */
+        .header-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fff8f0 50%, #fef3e6 100%);
+            border-radius: 28px;
+            padding: 28px 32px 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 40px rgba(198, 40, 40, 0.08), 0 2px 10px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #c62828, #fdd835, #c62828, #fdd835);
+            background-size: 200% 100%;
+            animation: stripeMove 4s linear infinite;
+        }
+
+        @keyframes stripeMove {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 200% 0%;
+            }
+        }
+
+        .header-card .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-card .title-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-card .title-group .badge-logo {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #c62828, #b71c1c);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fdd835;
+            font-size: 24px;
+            box-shadow: 0 6px 20px rgba(198, 40, 40, 0.25);
+        }
+
+        .header-card .title-group h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #5d2e2e;
+        }
+
+        .header-card .title-group h1 span {
+            color: #c62828;
+        }
+
+        .header-card .title-group p {
+            color: #8d6e6e;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .header-card .badge-date {
+            background: linear-gradient(135deg, #fdd835, #f9a825);
+            padding: 8px 20px;
+            border-radius: 100px;
+            color: #5d2e2e;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(253, 216, 53, 0.3);
+        }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(198, 40, 40, 0.06);
+        }
+
+        .stat-box .icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fef3e6, #fce9d8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c62828;
+            font-size: 16px;
+        }
+
+        .stat-box .info .label {
+            color: #a08080;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .stat-box .info .value {
+            color: #3d1e1e;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* ===== NAVIGASI TENIS ===== */
+        .nav-tenis {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .nav-tenis .btn-nav {
+            padding: 12px 32px;
+            border-radius: 100px;
+            border: 2px solid rgba(198, 40, 40, 0.15);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            font-size: 15px;
+            font-weight: 600;
+            color: #5d2e2e;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-tenis .btn-nav i {
+            font-size: 16px;
+            transition: 0.4s;
+        }
+
+        .nav-tenis .btn-nav::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #c62828, #b71c1c);
+            border-radius: 100px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.5s ease;
+            z-index: -1;
+        }
+
+        .nav-tenis .btn-nav:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-tenis .btn-nav:hover {
+            color: #fff;
+            border-color: #c62828;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 35px rgba(198, 40, 40, 0.2);
+        }
+
+        .nav-tenis .btn-nav:hover i {
+            color: #fdd835;
+        }
+
+        .nav-tenis .btn-nav.active {
+            background: linear-gradient(135deg, #c62828, #b71c1c);
+            color: #fff;
+            border-color: #c62828;
+            box-shadow: 0 8px 30px rgba(198, 40, 40, 0.25);
+        }
+
+        .nav-tenis .btn-nav.active i {
+            color: #fdd835;
+        }
+
+        /* ===== ANIMASI RAKET & BOLA ===== */
+        .nav-tenis .tenis-anim {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .nav-tenis .tenis-anim .raket {
+            font-size: 34px;
+            color: #c62828;
+            animation: raketSwing 2.5s ease-in-out infinite;
+            transform-origin: bottom center;
+            display: inline-block;
+        }
+
+        @keyframes raketSwing {
+            0% {
+                transform: rotate(-15deg) scale(1);
+            }
+            25% {
+                transform: rotate(15deg) scale(1.1);
+            }
+            50% {
+                transform: rotate(-10deg) scale(1);
+            }
+            75% {
+                transform: rotate(10deg) scale(1.05);
+            }
+            100% {
+                transform: rotate(-15deg) scale(1);
+            }
+        }
+
+        .nav-tenis .tenis-anim .bola {
+            position: absolute;
+            font-size: 16px;
+            color: #fdd835;
+            animation: bolaFly 2.5s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(253, 216, 53, 0.3);
+        }
+
+        @keyframes bolaFly {
+            0% {
+                transform: translate(10px, -8px) scale(1);
+                opacity: 1;
+            }
+            25% {
+                transform: translate(-12px, -20px) scale(1.2);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(8px, -30px) scale(1);
+                opacity: 1;
+            }
+            75% {
+                transform: translate(-10px, -18px) scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(10px, -8px) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .nav-tenis .tenis-anim .pukulan {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px dashed rgba(198, 40, 40, 0.15);
+            animation: pukulanExpand 2.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pukulanExpand {
+            0% {
+                transform: scale(0.5);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* ===== PAGE ===== */
+        .page {
+            display: none;
+            animation: fadePage 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadePage {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== TABLE ===== */
+        .table-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #fef3e6, #fce9d8);
+            border-bottom: 2px solid rgba(198, 40, 40, 0.08);
+        }
+
+        thead th {
+            padding: 16px 20px;
+            text-align: left;
+            color: #6d4a4a;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        thead th:first-child {
+            padding-left: 30px;
+        }
+        thead th:last-child {
+            padding-right: 30px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(198, 40, 40, 0.04);
+            transition: 0.3s;
+            animation: rowFade 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        tbody tr:nth-child(1) {
+            animation-delay: 0.02s;
+        }
+        tbody tr:nth-child(2) {
+            animation-delay: 0.04s;
+        }
+        tbody tr:nth-child(3) {
+            animation-delay: 0.06s;
+        }
+        tbody tr:nth-child(4) {
+            animation-delay: 0.08s;
+        }
+        tbody tr:nth-child(5) {
+            animation-delay: 0.10s;
+        }
+        tbody tr:nth-child(6) {
+            animation-delay: 0.12s;
+        }
+        tbody tr:nth-child(7) {
+            animation-delay: 0.14s;
+        }
+        tbody tr:nth-child(8) {
+            animation-delay: 0.16s;
+        }
+        tbody tr:nth-child(9) {
+            animation-delay: 0.18s;
+        }
+        tbody tr:nth-child(10) {
+            animation-delay: 0.20s;
+        }
+        tbody tr:nth-child(11) {
+            animation-delay: 0.22s;
+        }
+        tbody tr:nth-child(12) {
+            animation-delay: 0.24s;
+        }
+        tbody tr:nth-child(13) {
+            animation-delay: 0.26s;
+        }
+        tbody tr:nth-child(14) {
+            animation-delay: 0.28s;
+        }
+        tbody tr:nth-child(15) {
+            animation-delay: 0.30s;
+        }
+        tbody tr:nth-child(16) {
+            animation-delay: 0.32s;
+        }
+
+        @keyframes rowFade {
+            0% {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        tbody tr:hover {
+            background: rgba(198, 40, 40, 0.03);
+        }
+
+        tbody td {
+            padding: 14px 20px;
+            color: #3d2a2a;
+            vertical-align: middle;
+        }
+
+        tbody td:first-child {
+            padding-left: 30px;
+            font-weight: 700;
+            color: #a08080;
+            font-size: 13px;
+        }
+        tbody td:last-child {
+            padding-right: 30px;
+        }
+
+        .rank-medal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .rank-1 {
+            background: linear-gradient(135deg, #fdd835, #f9a825);
+            color: #5d2e2e;
+            box-shadow: 0 4px 15px rgba(253, 216, 53, 0.35);
+        }
+        .rank-2 {
+            background: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+            color: #3d3d3d;
+            box-shadow: 0 4px 15px rgba(189, 189, 189, 0.3);
+        }
+        .rank-3 {
+            background: linear-gradient(135deg, #e8a87c, #d4896b);
+            color: #3d1e1e;
+            box-shadow: 0 4px 15px rgba(212, 137, 107, 0.3);
+        }
+        .rank-default {
+            color: #b09090;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .badge-level {
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .badge-intermediate {
+            background: rgba(198, 40, 40, 0.08);
+            color: #c62828;
+            border: 1px solid rgba(198, 40, 40, 0.1);
+        }
+
+        .badge-beginner {
+            background: rgba(46, 125, 50, 0.08);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.1);
+        }
+
+        .point-pos {
+            color: #2e7d32;
+            font-weight: 700;
+        }
+        .point-neg {
+            color: #c62828;
+            font-weight: 700;
+        }
+        .point-zero {
+            color: #b09090;
+            font-weight: 600;
+        }
+
+        .sisa-main {
+            font-weight: 600;
+            color: #5d3a3a;
+        }
+
+        /* ===== GALERI ===== */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        /* Tombol Open/Close Gallery */
+        .gallery-toggle-all {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .gallery-toggle-all .btn-toggle-all {
+            padding: 14px 36px;
+            border-radius: 100px;
+            border: 2px solid rgba(198, 40, 40, 0.2);
+            background: linear-gradient(135deg, #ffffff, #fef3e6);
+            font-size: 16px;
+            font-weight: 600;
+            color: #5d2e2e;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        .gallery-toggle-all .btn-toggle-all:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 35px rgba(198, 40, 40, 0.12);
+            border-color: #c62828;
+        }
+
+        .gallery-toggle-all .btn-toggle-all i {
+            font-size: 18px;
+            color: #c62828;
+            transition: 0.3s;
+        }
+
+        .gallery-toggle-all .btn-toggle-all:hover i {
+            color: #fdd835;
+        }
+
+        .gallery-toggle-all .btn-toggle-all.active {
+            background: linear-gradient(135deg, #c62828, #b71c1c);
+            color: #fff;
+            border-color: #c62828;
+            box-shadow: 0 8px 30px rgba(198, 40, 40, 0.25);
+        }
+
+        .gallery-toggle-all .btn-toggle-all.active i {
+            color: #fdd835;
+        }
+
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover {
+            box-shadow: 0 8px 30px rgba(198, 40, 40, 0.06);
+        }
+
+        .gallery-item .toggle-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 24px;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .gallery-item .toggle-header:hover {
+            background: rgba(198, 40, 40, 0.03);
+        }
+
+        .gallery-item .toggle-header .icon-hari {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fef3e6, #fce9d8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c62828;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .gallery-item .toggle-header .info-hari {
+            flex: 1;
+        }
+
+        .gallery-item .toggle-header .info-hari .hari {
+            font-weight: 600;
+            font-size: 16px;
+            color: #3d1e1e;
+        }
+
+        .gallery-item .toggle-header .info-hari .tgl {
+            font-size: 13px;
+            color: #8d6e6e;
+        }
+
+        .gallery-item .toggle-header .info-hari .desc {
+            font-size: 13px;
+            color: #a08080;
+            margin-top: 2px;
+        }
+
+        .gallery-item .toggle-header .arrow {
+            font-size: 18px;
+            color: #b09090;
+            transition: transform 0.4s ease;
+            flex-shrink: 0;
+        }
+
+        .gallery-item .toggle-header .arrow.open {
+            transform: rotate(180deg);
+        }
+
+        .gallery-item .video-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease;
+            padding: 0 24px;
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .gallery-item .video-wrapper.open {
+            max-height: 600px;
+            padding: 0 24px 24px;
+        }
+
+        .gallery-item .video-wrapper .video-embed {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #1a0b0b;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .gallery-item .video-wrapper .video-embed iframe,
+        .gallery-item .video-wrapper .video-embed video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 16px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .dashboard {
+                padding: 0;
+            }
+            .header-card .top-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header-card .title-group h1 {
+                font-size: 19px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nav-tenis {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .nav-tenis .btn-nav {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+            .nav-tenis .tenis-anim {
+                width: 44px;
+                height: 44px;
+            }
+            .nav-tenis .tenis-anim .raket {
+                font-size: 26px;
+            }
+            .nav-tenis .tenis-anim .bola {
+                font-size: 13px;
+            }
+            thead th,
+            tbody td {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+            thead th:first-child,
+            tbody td:first-child {
+                padding-left: 16px;
+            }
+            thead th:last-child,
+            tbody td:last-child {
+                padding-right: 16px;
+            }
+            .gallery-item .toggle-header {
+                padding: 14px 18px;
+            }
+            .gallery-item .video-wrapper {
+                padding: 0 18px;
+            }
+            .gallery-item .video-wrapper.open {
+                padding: 0 18px 18px;
+            }
+            .gallery-toggle-all .btn-toggle-all {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .stat-box {
+                padding: 10px 12px;
+            }
+            .stat-box .info .value {
+                font-size: 16px;
+            }
+            table {
+                font-size: 11px;
+            }
+            .badge-level {
+                font-size: 9px;
+                padding: 2px 10px;
+            }
+            .header-card {
+                padding: 18px 16px;
+            }
+            .nav-tenis .btn-nav {
+                padding: 8px 16px;
+                font-size: 12px;
+                gap: 6px;
+            }
+            .nav-tenis .tenis-anim {
+                width: 36px;
+                height: 36px;
+            }
+            .nav-tenis .tenis-anim .raket {
+                font-size: 20px;
+            }
+            .nav-tenis .tenis-anim .bola {
+                font-size: 10px;
+            }
+            .gallery-item .toggle-header .info-hari .hari {
+                font-size: 14px;
+            }
+            .gallery-item .toggle-header .info-hari .desc {
+                font-size: 12px;
+            }
+            .gallery-toggle-all .btn-toggle-all {
+                padding: 10px 18px;
+                font-size: 13px;
+                gap: 8px;
+            }
+            .gallery-toggle-all .btn-toggle-all i {
+                font-size: 15px;
+            }
+        }
+
+        .table-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .table-scroll::-webkit-scrollbar-track {
+            background: rgba(198, 40, 40, 0.04);
+            border-radius: 10px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: rgba(198, 40, 40, 0.15);
+            border-radius: 10px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(198, 40, 40, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header-card">
+            <div class="top-row">
+                <div class="title-group">
+                    <div class="badge-logo"><i class="fas fa-flag"></i></div>
+                    <div>
+                        <h1>🏸 BGP Tenis <span>HUT RI ke-81</span></h1>
+                        <p><i class="fas fa-calendar-alt" style="margin-right:6px;"></i> 11–15 Agustus 2026 • Semangat Juang & Sportivitas</p>
+                    </div>
+                </div>
+                <div class="badge-date">
+                    <i class="fas fa-star"></i> Merdeka!
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="icon"><i class="fas fa-crown"></i></div>
+                    <div class="info">
+                        <div class="label">Pemuncak</div>
+                        <div class="value">Taufiq & Dilla</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="icon"><i class="fas fa-fire"></i></div>
+                    <div class="info">
+                        <div class="label">Poin Tertinggi</div>
+                        <div class="value">+8</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <div class="info">
+                        <div class="label">Total Peserta</div>
+                        <div class="value">16</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="icon"><i class="fas fa-clock"></i></div>
+                    <div class="info">
+                        <div class="label">Hari ke-</div>
+                        <div class="value">2 / 5</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== NAVIGASI TENIS ===== -->
+        <div class="nav-tenis">
+            <button class="btn-nav active" data-page="klasemen" onclick="showPage('klasemen')">
+                <i class="fas fa-table"></i> Klasemen
+            </button>
+
+            <div class="tenis-anim">
+                <span class="pukulan"></span>
+                <span class="raket">🏸</span>
+                <span class="bola">⚪</span>
+            </div>
+
+            <button class="btn-nav" data-page="galeri" onclick="showPage('galeri')">
+                <i class="fas fa-images"></i> Galeri
+            </button>
+        </div>
+
+        <!-- ==================== PAGE: KLASEMEN ==================== -->
+        <div id="page-klasemen" class="page active">
+
+            <div class="table-card">
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Pemain</th>
+                                <th>Level</th>
+                                <th>Main</th>
+                                <th>Sisa Main</th>
+                                <th>Poin</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="rank-medal rank-1">1</span></td>
+                                <td><strong>Taufiq</strong></td>
+                                <td><span class="badge-level badge-intermediate">Intermediate</span></td>
+                                <td>2</td>
+                                <td><span class="sisa-main">6</span></td>
+                                <td><span class="point-pos">+8</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-medal rank-1">1</span></td>
+                                <td><strong>Dilla</strong></td>
+                                <td><span class="badge-level badge-beginner">Beginner</span></td>
+                                <td>2</td>
+                                <td><span class="sisa-main">6</span></td>
+                                <td><span class="point-pos">+8</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-medal rank-3">3</span></td>
+                                <td><strong>Rachmad</strong></td>
+                                <td><span class="badge-level badge-beginner">Beginner</span></td>
+                                <td>2</td>
+                                <td><span class="sisa-main">6</span></td>
+                                <td><span class="point-pos">+7</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">4</span></td>
+                                <td><strong>Toni</strong></td>
+                                <td><span class="badge-level badge-intermediate">Intermediate</span></td>
+                                <td>2</td>
+                                <td><span class="sisa-main">6</span></td>
+                                <td><span class="point-pos">+5</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">4</span></td>
+                                <td><strong>Agus</strong></td>
+                                <td><span class="badge-level badge-intermediate">Intermediate</span></td>
+                                <td>1</td>
+                                <td><span class="sisa-main">7</span></td>
+                                <td><span class="point-pos">+5</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">6</span></td>
+                                <td><strong>Aldo</strong></td>
+                                <td><span class="badge-level badge-intermediate">Intermediate</span></td>
+                                <td>3</td>
+                                <td><span class="sisa-main">5</span></td>
+                                <td><span class="point-pos">+4</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">7</span></td>
+                                <td><strong>Bayu</strong></td>
+                                <td><span class="badge-level badge-beginner">Beginner</span></td>
+                                <td>2</td>
+                                <td><span class="sisa-main">6</span></td>
+                                <td><span class="point-pos">+3</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">8</span></td>
+                                <td><strong>Rio</strong></td>
+                                <td><span class="badge-level badge-beginner">Beginner</span></td>
+                                <td>3</td>
+                                <td><span class="sisa-main">5</span></td>
+                                <td><span class="point-zero">0</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">9</span></td>
+                                <td><strong>Febri</strong></td>
+                                <td><span class="badge-level badge-beginner">Beginner</span></td>
+                                <td>1</td>
+                                <td><span class="sisa-main">7</span></td>
+                                <td><span class="point-neg">–2</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">10</span></td>
+                                <td><strong>Kasmat</strong></td>
+                                <td><span class="badge-level badge-beginner">Beginner</span></td>
+                                <td>4</td>
+                                <td><span class="sisa-main">4</span></td>
+                                <td><span class="point-neg">–3</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">10</span></td>
+                                <td><strong>Ali</strong></td>
+                                <td><span class="badge-level badge-intermediate">Intermediate</span></td>
+                                <td>2</td>
+                                <td><span class="sisa-main">6</span></td>
+                                <td><span class="point-neg">–3</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">12</span></td>
+                                <td><strong>Adit</strong></td>
+                                <td><span class="badge-level badge-intermediate">Intermediate</span></td>
+                                <td>2</td>
+                                <td><span class="sisa-main">6</span></td>
+                                <td><span class="point-neg">–4</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">13</span></td>
+                                <td><strong>Siffa</strong></td>
+                                <td><span class="badge-level badge-beginner">Beginner</span></td>
+                                <td>2</td>
+                                <td><span class="sisa-main">6</span></td>
+                                <td><span class="point-neg">–6</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">14</span></td>
+                                <td><strong>Yudi</strong></td>
+                                <td><span class="badge-level badge-intermediate">Intermediate</span></td>
+                                <td>2</td>
+                                <td><span class="sisa-main">6</span></td>
+                                <td><span class="point-neg">–7</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">14</span></td>
+                                <td><strong>Sasa</strong></td>
+                                <td><span class="badge-level badge-beginner">Beginner</span></td>
+                                <td>2</td>
+                                <td><span class="sisa-main">6</span></td>
+                                <td><span class="point-neg">–7</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-default">16</span></td>
+                                <td><strong>Panhar</strong></td>
+                                <td><span class="badge-level badge-intermediate">Intermediate</span></td>
+                                <td>4</td>
+                                <td><span class="sisa-main">4</span></td>
+                                <td><span class="point-neg">–8</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:22px; color:#b09090; font-size:12px; letter-spacing:0.5px;">
+                <i class="fas fa-heart" style="color:#c62828; margin:0 4px;"></i> Junjung Sportivitas & Pererat Silaturahmi <i class="fas fa-heart" style="color:#c62828; margin:0 4px;"></i>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE: GALERI ==================== -->
+        <div id="page-galeri" class="page">
+
+            <!-- Tombol Open/Close All -->
+            <div class="gallery-toggle-all">
+                <button class="btn-toggle-all" id="btnToggleAll" onclick="toggleAllVideos()">
+                    <i class="fas fa-video"></i> 📽️ Click to Open Gallery
+                </button>
+            </div>
+
+            <div class="gallery-container">
+
+                <!-- HARI KE-1 -->
+                <div class="gallery-item">
+                    <div class="toggle-header" onclick="toggleVideo(this)">
+                        <div class="icon-hari"><i class="fas fa-calendar-day"></i></div>
+                        <div class="info-hari">
+                            <div class="hari">Hari ke-1</div>
+                            <div class="tgl"><i class="far fa-calendar-alt" style="margin-right:4px;"></i>11 Agustus 2026</div>
+                            <div class="desc"><i class="fas fa-flag" style="color:#c62828; margin-right:4px;"></i>Pembukaan & Pertandingan awal</div>
+                        </div>
+                        <div class="arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="video-wrapper">
+                        <div class="video-embed">
+                            <iframe 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Hari ke-1 BGP Tenis" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HARI KE-2 -->
+                <div class="gallery-item">
+                    <div class="toggle-header" onclick="toggleVideo(this)">
+                        <div class="icon-hari"><i class="fas fa-calendar-day"></i></div>
+                        <div class="info-hari">
+                            <div class="hari">Hari ke-2</div>
+                            <div class="tgl"><i class="far fa-calendar-alt" style="margin-right:4px;"></i>12 Agustus 2026</div>
+                            <div class="desc"><i class="fas fa-bolt" style="color:#fdd835; margin-right:4px;"></i>Pertandingan sengit & persaingan mulai ketat</div>
+                        </div>
+                        <div class="arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="video-wrapper">
+                        <div class="video-embed">
+                            <iframe 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Hari ke-2 BGP Tenis" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HARI KE-3 -->
+                <div class="gallery-item">
+                    <div class="toggle-header" onclick="toggleVideo(this)">
+                        <div class="icon-hari"><i class="fas fa-calendar-day"></i></div>
+                        <div class="info-hari">
+                            <div class="hari">Hari ke-3</div>
+                            <div class="tgl"><i class="far fa-calendar-alt" style="margin-right:4px;"></i>13 Agustus 2026</div>
+                            <div class="desc"><i class="fas fa-fire" style="color:#e67e22; margin-right:4px;"></i>Babak krusial & perebutan posisi puncak</div>
+                        </div>
+                        <div class="arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="video-wrapper">
+                        <div class="video-embed">
+                            <iframe 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Hari ke-3 BGP Tenis" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HARI KE-4 -->
+                <div class="gallery-item">
+                    <div class="toggle-header" onclick="toggleVideo(this)">
+                        <div class="icon-hari"><i class="fas fa-calendar-day"></i></div>
+                        <div class="info-hari">
+                            <div class="hari">Hari ke-4</div>
+                            <div class="tgl"><i class="far fa-calendar-alt" style="margin-right:4px;"></i>14 Agustus 2026</div>
+                            <div class="desc"><i class="fas fa-trophy" style="color:#fdd835; margin-right:4px;"></i>Menjelang final & persiapan puncak</div>
+                        </div>
+                        <div class="arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="video-wrapper">
+                        <div class="video-embed">
+                            <iframe 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Hari ke-4 BGP Tenis" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HARI KE-5 -->
+                <div class="gallery-item">
+                    <div class="toggle-header" onclick="toggleVideo(this)">
+                        <div class="icon-hari"><i class="fas fa-calendar-day"></i></div>
+                        <div class="info-hari">
+                            <div class="hari">Hari ke-5</div>
+                            <div class="tgl"><i class="far fa-calendar-alt" style="margin-right:4px;"></i>15 Agustus 2026</div>
+                            <div class="desc"><i class="fas fa-crown" style="color:#fdd835; margin-right:4px;"></i>Grand Final & Penutupan • Juara ditentukan!</div>
+                        </div>
+                        <div class="arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="video-wrapper">
+                        <div class="video-embed">
+                            <iframe 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Hari ke-5 BGP Tenis" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('active');
+
+            document.querySelectorAll('.btn-nav').forEach(b => b.classList.remove('active'));
+            document.querySelector('.btn-nav[data-page="' + page + '"]').classList.add('active');
+        }
+
+        function toggleVideo(header) {
+            const wrapper = header.nextElementSibling;
+            const arrow = header.querySelector('.arrow i');
+
+            wrapper.classList.toggle('open');
+            arrow.classList.toggle('open');
+        }
+
+        function toggleAllVideos() {
+            const allWrappers = document.querySelectorAll('.gallery-item .video-wrapper');
+            const allArrows = document.querySelectorAll('.gallery-item .arrow i');
+            const btn = document.getElementById('btnToggleAll');
+
+            // Cek apakah semua sudah terbuka
+            const allOpen = Array.from(allWrappers).every(w => w.classList.contains('open'));
+
+            if (allOpen) {
+                // Tutup semua
+                allWrappers.forEach(w => w.classList.remove('open'));
+                allArrows.forEach(a => a.classList.remove('open'));
+                btn.innerHTML = '<i class="fas fa-video"></i> 📽️ Click to Open Gallery';
+                btn.classList.remove('active');
+            } else {
+                // Buka semua
+                allWrappers.forEach(w => w.classList.add('open'));
+                allArrows.forEach(a => a.classList.add('open'));
+                btn.innerHTML = '<i class="fas fa-video"></i> 📽️ Close Gallery';
+                btn.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
