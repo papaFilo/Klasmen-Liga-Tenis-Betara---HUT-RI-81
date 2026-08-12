@@ -104,16 +104,21 @@
         }
 
         .header-card .badge-date {
-            background: linear-gradient(135deg, #fdd835, #f9a825);
+            background: linear-gradient(135deg, #c62828, #b71c1c);
             padding: 8px 20px;
             border-radius: 100px;
-            color: #5d2e2e;
-            font-weight: 600;
-            font-size: 13px;
+            color: #fdd835;
+            font-weight: 700;
+            font-size: 15px;
             display: flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 4px 15px rgba(253, 216, 53, 0.3);
+            box-shadow: 0 4px 15px rgba(198, 40, 40, 0.25);
+            letter-spacing: 0.5px;
+        }
+
+        .header-card .badge-date i {
+            color: #fdd835;
         }
 
         /* ===== STATS ===== */
@@ -565,7 +570,6 @@
             gap: 14px;
         }
 
-        /* Tombol Open/Close Gallery */
         .gallery-toggle-all {
             display: flex;
             justify-content: center;
@@ -835,6 +839,10 @@
             .gallery-toggle-all .btn-toggle-all i {
                 font-size: 15px;
             }
+            .header-card .badge-date {
+                font-size: 13px;
+                padding: 6px 16px;
+            }
         }
 
         .table-scroll::-webkit-scrollbar {
@@ -868,7 +876,7 @@
                     </div>
                 </div>
                 <div class="badge-date">
-                    <i class="fas fa-star"></i> Merdeka!
+                    <i class="fas fa-trophy"></i> BGP Tenis
                 </div>
             </div>
 
@@ -1101,8 +1109,9 @@
                     </div>
                     <div class="video-wrapper">
                         <div class="video-embed">
+                            <!-- DUMMY Google Drive (not available / error) -->
                             <iframe 
-                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                src="https://drive.google.com/file/d/INVALID_FILE_ID_12345/preview" 
                                 title="Hari ke-1 BGP Tenis" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                                 allowfullscreen>
@@ -1125,7 +1134,7 @@
                     <div class="video-wrapper">
                         <div class="video-embed">
                             <iframe 
-                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                src="https://drive.google.com/file/d/INVALID_FILE_ID_67890/preview" 
                                 title="Hari ke-2 BGP Tenis" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                                 allowfullscreen>
@@ -1148,7 +1157,7 @@
                     <div class="video-wrapper">
                         <div class="video-embed">
                             <iframe 
-                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                src="https://drive.google.com/file/d/INVALID_FILE_ID_11111/preview" 
                                 title="Hari ke-3 BGP Tenis" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                                 allowfullscreen>
@@ -1171,7 +1180,7 @@
                     <div class="video-wrapper">
                         <div class="video-embed">
                             <iframe 
-                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                src="https://drive.google.com/file/d/INVALID_FILE_ID_22222/preview" 
                                 title="Hari ke-4 BGP Tenis" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                                 allowfullscreen>
@@ -1194,7 +1203,7 @@
                     <div class="video-wrapper">
                         <div class="video-embed">
                             <iframe 
-                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                src="https://drive.google.com/file/d/INVALID_FILE_ID_33333/preview" 
                                 title="Hari ke-5 BGP Tenis" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                                 allowfullscreen>
@@ -1231,17 +1240,14 @@
             const allArrows = document.querySelectorAll('.gallery-item .arrow i');
             const btn = document.getElementById('btnToggleAll');
 
-            // Cek apakah semua sudah terbuka
             const allOpen = Array.from(allWrappers).every(w => w.classList.contains('open'));
 
             if (allOpen) {
-                // Tutup semua
                 allWrappers.forEach(w => w.classList.remove('open'));
                 allArrows.forEach(a => a.classList.remove('open'));
                 btn.innerHTML = '<i class="fas fa-video"></i> 📽️ Click to Open Gallery';
                 btn.classList.remove('active');
             } else {
-                // Buka semua
                 allWrappers.forEach(w => w.classList.add('open'));
                 allArrows.forEach(a => a.classList.add('open'));
                 btn.innerHTML = '<i class="fas fa-video"></i> 📽️ Close Gallery';
